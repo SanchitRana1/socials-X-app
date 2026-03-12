@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import ImageComp from './Image';
@@ -37,19 +36,17 @@ const LeftBar = () => {
 					))}
 				</div>
 				{/* Button */}
-				<Link href='/' className='bg-white text-black rounded-full w-12 h-12 flex items-center justify-center xxl:hidden'>
+				<Link key='compose-icon' href='/compose/post' className='bg-white text-black rounded-full w-12 h-12 flex items-center justify-center xxl:hidden'>
 					<ImageComp src='icons/post.svg' alt='post' w={24} h={24} />
 				</Link>
-				<Link href='/' className='hidden xxl:block bg-white text-black rounded-full font-bold px-20 py-2 '>
-					Post
-				</Link>
+				<Link key='compose-post-button' href='/compose/post' className='hidden xxl:block bg-white text-black rounded-full font-bold px-20 py-2 '>POST</Link>
 			</div>
 
 			{/* User */}
 			<div className='flex items-center justify-between'>
 				<div className='flex items-center gap-2'>
 					<div className='w-10 h-10 relative rounded-full overflow-hidden'>
-						<ImageComp src='/general/avatar.png' alt='User' w={100} h={100}  tr={true}/>
+						<ImageComp src='/general/avatar.png' alt='User' w={100} h={100} tr={true} />
 					</div>
 					<div className='hidden xxl:flex flex-col'>
 						<span className='font-bold'>Lama</span>
