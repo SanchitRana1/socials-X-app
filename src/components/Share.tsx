@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import ImageComp from './Image';
-import { shareAction } from '../../actions';
+import { shareAction } from '../actions';
 import NextImage from 'next/image';
 import ImageEditor from './ImageEditor';
 

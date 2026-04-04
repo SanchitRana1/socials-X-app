@@ -2,6 +2,7 @@ import React from 'react'
 import Post from './Post'
 import { prisma } from '@/prisma'
 import { auth } from '@clerk/nextjs/server'
+import InfiniteFeed from './InfiniteFeed'
 
 const Feed = async({ userProfileId }: { userProfileId: string }) => {
   const {userId} = await auth()
@@ -13,10 +14,7 @@ const Feed = async({ userProfileId }: { userProfileId: string }) => {
       ({ where: { followerId: userId }, select: { followingId: true } })
     ).map((follow) => follow.followingId)] }}
 
-  const posts = await prisma.post.findMany({
-    where: whereCondition
-  })
-  console.log({posts})
+  const posts = await prisma.post.findMany({where: whereCondition, take: 3, skip: 0, orderBy: { createdAt: 'desc' }})
   // FETCH POSTS FROM CURRENT USERS AND THE FOLLOWINGS
   return (
     <div>
@@ -25,6 +23,7 @@ const Feed = async({ userProfileId }: { userProfileId: string }) => {
         <Post  />
         </div>
       ))}
+      <InfiniteFeed userProfileId={userProfileId} />
     </div>
   )
 }

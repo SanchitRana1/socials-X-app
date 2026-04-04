@@ -2,7 +2,7 @@
 // import type { Metadata } from "next";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-// import QueryProvider from "@/providers/QueryProvider";
+import QueryProvider from "@/providers/QueryProvider";
 
 export const metadata: Metadata = {
   title: "Lama Dev X Clone",
@@ -16,11 +16,11 @@ export default function AppLayout({
 }>) {
   return (
     <ClerkProvider>
-      {/* <QueryProvider> */}
+      <QueryProvider>
         <html lang="en">
           <body>{children}</body>
         </html>
-      {/* </QueryProvider> */}
+      </QueryProvider>
     </ClerkProvider>
   );
 }

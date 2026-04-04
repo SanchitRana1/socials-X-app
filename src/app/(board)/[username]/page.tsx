@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 
 const UserPage = async({ params }: { params: { username: string } }) => {
-	const user = await prisma.user.findFirst({where: { username: params.username }})
+	 const { username } = await params;
+	const user = await prisma.user.findFirst({where: { username: username }})
 	if(!user) return notFound();
 	return (
 		<div>
